@@ -1,0 +1,6 @@
+{
+  "name": "Deutsch A1–A2 Grammatik-Kompass",
+  "description": "A print-ready 4-page A4 German grammar cheat sheet suite with editorial GoodNotes layout, semantic pastel coding, and crisp vector SVG diagrams.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

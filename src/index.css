@@ -1,0 +1,190 @@
+@import "tailwindcss";
+
+:root {
+  /* Paper & Editorial Neutrals */
+  --paper: #FAF8F4;
+  --paper-elevated: #FFFFFF;
+  --paper-mist: #F3EFE7;
+  --desk: #E7E2D8;
+  --rule: #DDD7CC;
+  --rule-subtle: #EAE4DA;
+  --ink: #1F2429;
+  --ink-secondary: #434B54;
+  --ink-muted: #646D77;
+
+  /* Masculine / Dativ — Soft Sky Blue */
+  --sky-bg: #E7F2FA;
+  --sky-stroke: #8FC1E3;
+  --sky-ink: #1B4F72;
+
+  /* Feminine / Akkusativ — Soft Rose / Coral */
+  --rose-bg: #FCECEB;
+  --rose-stroke: #E89D98;
+  --rose-ink: #8B2C2B;
+
+  /* Neuter — Soft Sage / Mint */
+  --sage-bg: #E8F5EE;
+  --sage-stroke: #8CC7A7;
+  --sage-ink: #1E563B;
+
+  /* Plural / Tips & Traps — Warm Butter / Amber */
+  --amber-bg: #FDF4DC;
+  --amber-stroke: #E2BF6B;
+  --amber-ink: #7A5108;
+
+  /* Two-Way / Connectors / A2 — Soft Lavender */
+  --lav-bg: #EFEBF9;
+  --lav-stroke: #B09EE0;
+  --lav-ink: #4B397A;
+
+  --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--desk);
+    color: var(--ink);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+.font-mono-tab {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Exact A4 Sheet Geometry (210mm x 297mm) */
+.a4-sheet {
+  position: relative;
+  width: 210mm;
+  height: 297mm;
+  background-color: var(--paper);
+  color: var(--ink);
+  box-sizing: border-box;
+  overflow: hidden;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+  box-shadow:
+    0 1px 3px rgba(31, 36, 41, 0.08),
+    0 14px 36px -12px rgba(31, 36, 41, 0.16);
+}
+
+/* Subtle GoodNotes dot-grid margin rail */
+.goodnotes-rail {
+  background-image: radial-gradient(circle, rgba(130, 122, 108, 0.28) 0.75px, transparent 0.75px);
+  background-size: 3.5mm 3.5mm;
+  background-position: 1.5mm 1.5mm;
+}
+
+/* A2 Focus Modes */
+[data-a2-mode="highlight"] [data-a2="true"] {
+  background-color: rgba(239, 235, 249, 0.72);
+  box-shadow: inset 0 0 0 1px rgba(176, 158, 224, 0.85);
+  border-radius: 4px;
+}
+
+[data-a2-mode="highlight"] [data-a2-svg="true"] {
+  filter: drop-shadow(0 0 2px rgba(139, 114, 212, 0.45));
+}
+
+[data-a2-mode="dim"] [data-a2="true"],
+[data-a2-mode="dim"] [data-a2-svg="true"] {
+  opacity: 0.24;
+  transition: opacity 160ms ease;
+}
+
+/* Editorial Tables inside A4 sheets */
+.editorial-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.editorial-table th,
+.editorial-table td {
+  border-bottom: 0.75px solid var(--rule);
+  padding: 2.8px 5px;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.editorial-table thead th {
+  border-bottom: 1px solid #C8C0B2;
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+
+.editorial-table tbody tr:last-child td,
+.editorial-table tbody tr:last-child th {
+  border-bottom: none;
+}
+
+/* Print Rules — Exact 4-Page A4 PDF Lock */
+@page {
+  size: A4 portrait;
+  margin: 0;
+}
+
+@media print {
+  html,
+  body {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #FAF8F4 !important;
+    width: 210mm !important;
+    print-color-adjust: exact !important;
+    -webkit-print-color-adjust: exact !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-canvas-wrapper {
+    padding: 0 !important;
+    margin: 0 !important;
+    display: block !important;
+    gap: 0 !important;
+    background: transparent !important;
+  }
+
+  .print-zoom-frame {
+    width: 210mm !important;
+    height: auto !important;
+    transform: none !important;
+    margin: 0 !important;
+  }
+
+  .a4-sheet {
+    width: 210mm !important;
+    height: 297mm !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    page-break-after: always;
+    break-after: page;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  .a4-sheet:last-of-type {
+    page-break-after: auto;
+    break-after: auto;
+  }
+}
